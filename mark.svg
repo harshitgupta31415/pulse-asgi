@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Pulse">
+<defs><linearGradient id="heat" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#ff8b51"/><stop offset=".5" stop-color="#ff3621"/><stop offset="1" stop-color="#cb0018"/></linearGradient></defs>
+<path fill="url(#heat)" d="M37 6h18c15 0 24 12 20 27S59 58 42 58H29L17 74H3l19-36H4L30 9l-1 14z"/>
+<path fill="#100606" d="M42 18h12c6 0 11 6 9 13s-9 14-19 14H34l5-9h6c6 0 9-7 4-7H35z"/>
+<path fill="#fff1d9" d="M31 18 15 39h11L10 66l29-34H28z"/></svg>
