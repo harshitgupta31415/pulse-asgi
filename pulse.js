@@ -96,10 +96,14 @@ document.querySelectorAll('[data-copy],[data-install]').forEach(btn=>{
 })
 const byId = id => document.getElementById(id)
 const install = byId('install'), baseCommand = install.textContent
-byId('python').onchange = e => {
-  const tag = 'cp' + e.target.value.replace('.', '')
+function selectWheel(){
+  const version = byId('python').value
+  const tag = 'cp' + version.replace('.', '')
   install.textContent = baseCommand.replaceAll('cp312', tag)
+  byId('wheel-status').textContent = 'CPython '+version+' · '+tag+' · Linux x86-64 · glibc 2.34+'
 }
+byId('python').onchange = selectWheel
+selectWheel()
 const study = byId('study'), route = byId('route')
 const clients = byId('clients'), round = byId('round'), results = byId('results')
 const rules = {

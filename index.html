@@ -37,7 +37,8 @@
 <h2>Bring your app<span>.</span></h2>
 <p>Use Linux x86-64 with glibc 2.34 or newer. Choose your CPython version and install the wheel inside your app’s virtual environment.</p>
 <div class="install-options"><label>CPython <select id="python"><option>3.12</option><option>3.13</option><option>3.14</option></select></label><a class="inline" href="https://github.com/Bloodstride-Labs/pulse-asgi/releases/download/v0.1.0a5/SHA256SUMS">Verify checksums ↗</a></div>
-<div class="cmd"><code id="install">python -m pip install --upgrade https://github.com/Bloodstride-Labs/pulse-asgi/releases/download/v0.1.0a5/pulse_asgi-0.1.0a5-cp312-cp312-manylinux_2_34_x86_64.whl</code><button data-install aria-label="Copy wheel install command" aria-live="polite">Copy</button></div>
+<p class="note" role="status" id="wheel-status" aria-live="polite">CPython 3.12 · cp312 · Linux x86-64 · glibc 2.34+</p>
+<div class="cmd"><code id="install" aria-describedby="wheel-status">python -m pip install --upgrade https://github.com/Bloodstride-Labs/pulse-asgi/releases/download/v0.1.0a5/pulse_asgi-0.1.0a5-cp312-cp312-manylinux_2_34_x86_64.whl</code><button data-install aria-label="Copy wheel install command" aria-live="polite">Copy</button></div>
 <p>From the folder containing <code>main.py</code>, run <code>pulse-asgi main:app</code>. The listener binds to <code>127.0.0.1:8000</code> by default.</p>
 <p class="note">A flush is requested after 2 ms. A busy loop can take longer. For time-sensitive streams, use <code>--unbuffered</code> to write each chunk directly.</p>
 <a class="inline" href="https://github.com/Bloodstride-Labs/pulse-asgi#deployment">Deployment and limits ↗</a>
