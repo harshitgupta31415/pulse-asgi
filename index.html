@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="style.css"><script defer src="pulse.js"></script>
 <script defer src="./github-stars.js"></script>
 <link rel="stylesheet" href="./family.css"><script defer src="./family.js"></script>
+<link rel="stylesheet" href="./scale.css"><script defer src="./scale.js"></script>
 </head>
 <body>
 <div class="family" role="navigation" aria-label="Bloodstride projects">
@@ -28,7 +29,7 @@
 <h1>Pulse<span>.</span></h1>
 <h2>ASGI in <em>Blood.</em></h2>
 <p>Run your FastAPI or Starlette application unchanged. One entry point for HTTP/1.1, streaming and WebSockets.</p>
-<div class="links"><a class="primary" href="#start">Get started <b>↓</b></a><a href="https://github.com/Bloodstride-Labs/pulse-asgi/releases/tag/v0.1.0a5">Release notes ↗</a></div>
+<div class="links"><a class="primary" href="#start">Get started <b>↓</b></a><a href="https://github.com/Bloodstride-Labs/pulse-asgi/releases/tag/v0.1.0a5">Release notes ↗</a><a href="#benchmarks">PostgreSQL results ↓</a></div>
 </div>
 </section>
 <div class="run"><span>01 &nbsp; / &nbsp; LAUNCH</span><code><strong>$</strong> pulse-asgi main:app --workers 2</code><button data-copy="pulse-asgi main:app --workers 2" aria-label="Copy launch command" aria-live="polite">Copy</button></div>
@@ -59,9 +60,34 @@
 <article><small>03 / RESPOND</small><h3>Control the flow</h3><p>The first chunk goes straight to the transport. Blood groups small intermediate chunks in separate connection buffers, with one flush callback per worker.</p></article>
 </div>
 </section>
-<section id="benchmarks" class="section">
-<div class="eyebrow">03 &nbsp; / &nbsp; Benchmarks</div>
-<h2>Under load<span>.</span></h2>
+<section class="scale-report section" id="benchmarks">
+<div class="scale-kicker">03 / PostgreSQL 16 · JWT · Source build</div>
+<h2>Time to respond.</h2>
+<p class="scale-intro">At 512 clients on AMD, Pulse served 3,297 requests per second with a median latency of 147.44 ms. Compare both hosts under the same mix of reads, reports and streamed exports.</p>
+<div class="scale-panel">
+  <div class="scale-head">
+    <div aria-live="polite" aria-atomic="true">
+      <div class="scale-label" data-scale="label">Median latency</div>
+      <div class="scale-big" data-scale="value">147.44 ms</div>
+      <div class="scale-lead" data-scale="delta"></div>
+    </div>
+    <div class="scale-filters">
+      <label>Host<select data-scale="choice"><option value="amd">AMD EPYC</option><option value="intel">Intel Xeon</option></select></label>
+      <label>Clients<select data-scale="count"><option>128</option><option>256</option><option selected>512</option></select></label>
+      <label>Measure<select data-scale="metric"><option value="p50">Median latency</option><option value="p95">P95 latency</option><option value="p99">P99 latency</option><option value="rps">Throughput</option></select></label>
+    </div>
+  </div>
+  <div class="scale-meta"><div data-scale="detail"></div><b data-scale="direction">Lower is better</b></div>
+  <div data-scale="rows" role="list" aria-label="Comparison results"></div>
+</div>
+<p class="scale-note" data-scale="note"></p>
+<p class="scale-note">One FastAPI worker, 16 database connections and a local PostgreSQL cluster. The source build uses <code>--http-slots 48</code>. The control uses the earlier scheduler and 16 slots. The published alpha wheel predates this feature.</p>
+<div class="scale-links"><a href="https://github.com/Bloodstride-Labs/pulse-asgi/tree/harshitgupta31415/implement-pulse/bench/handoff">Method and raw results ↗</a><a href="https://github.com/Bloodstride-Labs/pulse-asgi/pull/84">Inspect the Blood changes ↗</a><a href="#earlier-benchmarks">Previous benchmarks ↓</a></div>
+<script type="application/json" data-scale="data">{"metrics":{"p50":"Median latency","p99":"P99 latency","p95":"P95 latency","rps":"Throughput"},"groups":{"amd":{"detail":"AMD EPYC 9V45 \u00b7 4 rounds","series":{"128":[{"name":"Pulse \u00b7 48 slots","rps":3444.179,"p50":32.098,"p95":64.717,"p99":94.327},{"name":"Granian","rps":3003.293,"p50":39.143,"p95":102.37,"p99":155.616},{"name":"Uvicorn","rps":3077.711,"p50":39.255,"p95":73.315,"p99":103.602},{"name":"Pulse \u00b7 16 slots","rps":3433.93,"p50":36.6,"p95":39.237,"p99":55.027}],"256":[{"name":"Pulse \u00b7 48 slots","rps":3420.687,"p50":69.078,"p95":102.958,"p99":130.313},{"name":"Granian","rps":2890.183,"p50":82.202,"p95":247.482,"p99":374.824},{"name":"Uvicorn","rps":2924.202,"p50":83.213,"p95":160.747,"p99":226.496},{"name":"Pulse \u00b7 16 slots","rps":3325.81,"p50":75.701,"p95":81.569,"p99":108.306}],"512":[{"name":"Pulse \u00b7 48 slots","rps":3297.162,"p50":147.436,"p95":191.428,"p99":219.181},{"name":"Granian","rps":2713.294,"p50":171.714,"p95":543.176,"p99":818.146},{"name":"Uvicorn","rps":2782.633,"p50":171.788,"p95":342.719,"p99":458.129},{"name":"Pulse \u00b7 16 slots","rps":3279.181,"p50":153.885,"p95":176.901,"p99":185.311}]},"note":"611,511 responses verified on this host, zero errors. The 48-slot build lowered median latency and increased p99 against the 16-slot control."},"intel":{"detail":"Intel Xeon 6975P-C \u00b7 4 rounds","series":{"128":[{"name":"Pulse \u00b7 48 slots","rps":2998.599,"p50":37.02,"p95":71.976,"p99":105.213},{"name":"Granian","rps":2754.756,"p50":42.742,"p95":116.414,"p99":175.758},{"name":"Uvicorn","rps":2732.7,"p50":44.767,"p95":83.982,"p99":119.559},{"name":"Pulse \u00b7 16 slots","rps":3035.766,"p50":41.673,"p95":44.419,"p99":58.829}],"256":[{"name":"Pulse \u00b7 48 slots","rps":2932.067,"p50":81.395,"p95":117.281,"p99":153.175},{"name":"Granian","rps":2675.893,"p50":90.426,"p95":272.324,"p99":427.813},{"name":"Uvicorn","rps":2667.573,"p50":93.466,"p95":181.627,"p99":259.843},{"name":"Pulse \u00b7 16 slots","rps":2970.783,"p50":85.407,"p95":88.993,"p99":102.778}],"512":[{"name":"Pulse \u00b7 48 slots","rps":2890.367,"p50":170.617,"p95":208.735,"p99":242.436},{"name":"Granian","rps":2572.462,"p50":189.995,"p95":582.068,"p99":936.759},{"name":"Uvicorn","rps":2536.868,"p50":196.348,"p95":409.34,"p99":592.635},{"name":"Pulse \u00b7 16 slots","rps":2921.002,"p50":173.798,"p95":186.17,"p99":194.942}]},"note":"546,988 responses verified on this host, zero errors. The 48-slot build lowered median latency and increased p99 against the 16-slot control."}}}</script>
+</section>
+<section id="earlier-benchmarks" class="section">
+<div class="eyebrow">Archive &nbsp; / &nbsp; Earlier releases</div>
+<h2>Mixed traffic<span>.</span></h2>
 <p>Compare Pulse with Uvicorn, Granian and Hypercorn, plus Pulse alphas 3 and 4. With 64 clients on the same FastAPI app, alpha 5 served more requests per second at lower median p99 than alpha 3, Uvicorn and Granian on both hosts. Individual rounds were less consistent.</p>
 <div class="findings">
   <article><small>GITHUB RUNNER · 64 CLIENTS</small><h3>4 of 6 wins</h3><p>Pulse reached 10,452 requests/s at 18.744 ms p99. The lead over alpha 3 was narrow, at 1.24% more throughput and 0.460 ms lower p99.</p></article>
