@@ -43,6 +43,13 @@
 <p class="note">A flush is requested after 2 ms. A busy loop can take longer. For time-sensitive streams, use <code>--unbuffered</code> to write each chunk directly.</p>
 <a class="inline" href="https://github.com/Bloodstride-Labs/pulse-asgi#deployment">Deployment and limits ↗</a>
 </section>
+<section id="rolling" class="section">
+<div class="eyebrow">From the current checkout · Access reports</div>
+<h2>Catch a burst across windows<span>.</span></h2>
+<p>Check the latest 1,000 access lines every 100 lines. Overlap catches error bursts split across two fixed blocks. A failing window sets a nonzero exit status, even if later traffic recovers.</p>
+<div class="cmd"><code>python -m pulse_asgi.access_report --window-lines 1000 --step-lines 100 --p95-ms 250 &lt; access.ndjson</code><button data-copy="python -m pulse_asgi.access_report --window-lines 1000 --step-lines 100 --p95-ms 250 &lt; access.ndjson" aria-label="Copy rolling report command">Copy</button></div>
+<a class="inline" href="https://github.com/Bloodstride-Labs/pulse-asgi#catch-bursts-across-reporting-boundaries">Read the reporting guide ↗</a>
+</section>
 <section class="section" id="design">
 <div class="eyebrow">02 &nbsp; / &nbsp; Architecture</div>
 <h2>Inside a request<span>.</span></h2>
